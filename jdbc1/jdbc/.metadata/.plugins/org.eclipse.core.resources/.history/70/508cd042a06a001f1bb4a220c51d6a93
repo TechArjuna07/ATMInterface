@@ -1,0 +1,5 @@
+package com.qsp.employee_app.model;
+
+public class Employee {
+
+}

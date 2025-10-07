@@ -1,0 +1,15 @@
+package com.qsp.employee_app.view;
+
+public class EmployeeView {
+
+	public static void main(String[] args) {
+		
+		do {
+			System.out.println("1> add Employee");
+			System.out.println("2> delete Employee by id");
+			System.out.println("3> find employee by id");
+			System.out.println("4> update employee sal by id");
+			System.out.println("5> fin all employee");
+		}while(true);
+	}
+}

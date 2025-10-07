@@ -1,0 +1,9 @@
+/**
+ * 
+ */
+/**
+ * @author qsp
+ *
+ */
+module regex {
+}

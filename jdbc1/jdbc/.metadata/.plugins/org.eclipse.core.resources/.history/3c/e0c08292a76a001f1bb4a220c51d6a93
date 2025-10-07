@@ -1,0 +1,70 @@
+package com.qsp.employee_app.view;
+
+import java.util.Scanner;
+
+import com.qsp.employee_app.controller.EmployeeController;
+import com.qsp.employee_app.model.Employee;
+
+public class EmployeeView {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		EmployeeController controller=new EmployeeController();
+		do {
+			System.out.println("1> add Employee");
+			System.out.println("2> delete Employee by id");
+			System.out.println("3> find employee by id");
+			System.out.println("4> update employee sal by id");
+			System.out.println("5> fin all employee");
+			switch (sc.nextInt()) {
+			case 1: {
+				Employee emp=new Employee();
+				System.out.println("enter id");
+				emp.setId(sc.nextInt());
+				System.out.println("enter name");
+				emp.setName(sc.next());
+				System.out.println("enter phone");
+				emp.setPhone(sc.nextLong());
+				System.out.println("enter sal");
+				emp.setSal(sc.nextDouble());
+				controller.addEmployee(emp);
+				System.out.println("inserted-------------!");
+			}
+				break;
+			case 2: {
+				System.out.println("enter id");
+				boolean res=controller.deleteEmployeeById(sc.nextInt());
+				if(res) {
+				System.out.println("deleted-------------!");
+				}else {
+					System.out.println("id is not present");
+				}
+			}
+				break;
+			case 3: {
+				System.out.println("enter id");
+				int id=sc.nextInt();
+				System.out.println("enter new sal");
+				double newSal=sc.nextDouble();
+				boolean res=controller.updateEmployeeSal(id, newSal);
+				if(res) {
+					System.out.println("updated-------------!");
+					}else {
+						System.out.println("id is not present");
+					}
+			}
+				break;
+			case 4: {
+
+			}
+				break;
+			case 5: {
+
+			}
+				break;
+			default:
+				break;
+			}
+		} while (true);
+	}
+}

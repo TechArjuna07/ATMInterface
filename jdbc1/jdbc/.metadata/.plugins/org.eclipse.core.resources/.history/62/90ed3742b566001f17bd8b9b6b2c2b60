@@ -1,0 +1,32 @@
+package com.qsp;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class JDBCSteps {
+
+	public static void main(String[] args) {
+		try {
+			// 1st step
+			Class.forName("org.postgresql.Driver");
+			// 2nd step
+			Connection con = DriverManager
+					.getConnection("jdbc:postgresql://localhost:5432/qsp?user=postgres&password=root");
+			// 3rd step
+			Statement stm = con.createStatement();
+			// 4th step
+			stm.execute("select * from student");
+			// use result set to fetch data
+			ResultSet rs = stm.getResultSet();
+			while (rs.next()) {
+				System.out.println(rs.getInt("id"));
+				System.out.println(rs.getString("name"));
+			}
+		} catch (ClassNotFoundException | SQLException e) {
+			e.printStackTrace();
+		}
+	}
+}
